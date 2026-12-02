@@ -30,13 +30,33 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { ShirtMockupPreview } from "./shirt-mockup-preview";
 
-// Carga lazy estricta del visor 3D (0 KB en landing y en otros productos)
+// Carga lazy estricta de los visores 3D (0 KB en landing y en otros productos)
 const Mug3DPreview = dynamic(() => import("./mug-3d-preview"), {
   ssr: false,
   loading: () => (
     <div className="flex h-[265px] sm:h-[290px] w-full items-center justify-center rounded-xl border-2 border-black bg-[#FAF7F0] font-mono text-xs font-bold text-slate-700">
       <Loader2 className="mr-2 h-4 w-4 animate-spin text-[#0891B2]" />
       Cargando visor 3D de taza...
+    </div>
+  ),
+});
+
+const Mousepad3DViewer = dynamic(() => import("./mousepad-3d-viewer"), {
+  ssr: false,
+  loading: () => (
+    <div className="flex h-[265px] sm:h-[290px] w-full items-center justify-center rounded-xl border-2 border-black bg-[#FAF7F0] font-mono text-xs font-bold text-slate-700">
+      <Loader2 className="mr-2 h-4 w-4 animate-spin text-[#EA580C]" />
+      Cargando visor 3D de mousepad...
+    </div>
+  ),
+});
+
+const Puzzle3DViewer = dynamic(() => import("./puzzle-3d-viewer"), {
+  ssr: false,
+  loading: () => (
+    <div className="flex h-[265px] sm:h-[290px] w-full items-center justify-center rounded-xl border-2 border-black bg-[#FAF7F0] font-mono text-xs font-bold text-slate-700">
+      <Loader2 className="mr-2 h-4 w-4 animate-spin text-[#9333EA]" />
+      Cargando visor 3D de rompecabezas...
     </div>
   ),
 });
@@ -393,7 +413,7 @@ export function OrderStep2({
             Personaliza el diseño de cada producto
           </h3>
           <p className="text-xs text-slate-700 leading-relaxed text-justify sm:text-left">
-            Elige si deseas adjuntar tu foto de referencia o generar un arte limpio con IA. Para franelas y tazas (Normal, Mágica y Apilable) verás una vista previa en vivo.
+            Elige si deseas adjuntar tu foto de referencia o generar un arte limpio con IA. Para franelas, tazas, mousepads y rompecabezas verás una vista previa en vivo.
           </p>
         </div>
         <span className="self-start sm:self-auto inline-flex items-center gap-1 rounded-lg border-2 border-black bg-[#FACC15] px-2.5 py-1 font-mono text-[11px] font-black text-[#0A0A0A] shadow-[2px_2px_0px_#0A0A0A] shrink-0">
@@ -988,6 +1008,22 @@ export function OrderStep2({
                     isMagic={mug3DVariant === "magic"}
                     mugVariant={mug3DVariant}
                     alt={`Vista 3D ${variantLabel}`}
+                  />
+                )}
+
+                {/* 3C. VISOR 3D PROCEDURAL PARA MOUSEPAD */}
+                {item.product === "mousepad" && Boolean(activeVisualImage) && (
+                  <Mousepad3DViewer
+                    imageUrl={activeVisualImage}
+                    alt={`Vista 3D Mousepad ${variantLabel}`}
+                  />
+                )}
+
+                {/* 3D. VISOR 3D PROCEDURAL PARA ROMPECABEZAS */}
+                {item.product === "rompecabezas" && Boolean(activeVisualImage) && (
+                  <Puzzle3DViewer
+                    imageUrl={activeVisualImage}
+                    alt={`Vista 3D Rompecabezas ${variantLabel}`}
                   />
                 )}
               </div>
