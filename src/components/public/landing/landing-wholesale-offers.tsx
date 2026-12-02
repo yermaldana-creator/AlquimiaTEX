@@ -1,9 +1,11 @@
 import Link from "next/link";
-import { Check, ArrowRight, AlertTriangle } from "lucide-react";
+import { Check, ArrowRight, AlertTriangle, Ruler, Tag } from "lucide-react";
 import {
   WHOLESALE_CATALOG_OFFERS,
   CATALOG_POLICIES,
   ORDER_PRICING_CONDITIONS,
+  RETAIL_REFERENCE_PRICES,
+  SHIRT_SIZE_CHART,
   IS_CHRISTMAS_SEASON,
 } from "@/lib/constants";
 import { ChristmasCornerStamp } from "./christmas-decor";
@@ -195,21 +197,110 @@ export function LandingWholesaleOffers() {
         <div className="border-3 border-black bg-[#FACC15] p-5 sm:p-6 shadow-[6px_6px_0px_#0A0A0A] text-black space-y-3">
           <div className="flex items-center gap-2 font-oswald text-lg font-black uppercase tracking-wide">
             <AlertTriangle className="h-5 w-5 text-black shrink-0" />
-            <span>Condiciones Oficiales y Garantías AlquimiaTex</span>
+            <span>Condiciones Oficiales, Envíos y Garantías AlquimiaTex</span>
           </div>
 
-          <div className="grid gap-2 sm:grid-cols-2 font-mono text-xs text-black border-t-2 border-black pt-3">
+          <div className="grid gap-2.5 sm:grid-cols-2 font-mono text-xs text-black border-t-2 border-black pt-3">
             <p>
-              <strong>• TIEMPO DE ENTREGA:</strong> 4 a 7 días hábiles desde la confirmación del pago/abono.
+              <strong>• TIEMPO DE ENTREGA:</strong> 4 a 7 días hábiles a partir de la confirmación del anticipo (50% detal / 30% mayor) y aprobación final del diseño.
             </p>
             <p>
-              <strong>• ESTAMPADOS:</strong> Incluye hasta 2 estampados por pieza (delante y detrás).
+              <strong>• ESTAMPADOS INCLUIDOS:</strong> {CATALOG_POLICIES.printsIncluded}
             </p>
             <p>
-              <strong>• EXCLUSIONES:</strong> {CATALOG_POLICIES.volumeExclusions}
+              <strong>• ENVÍOS Y ENTREGAS:</strong> {CATALOG_POLICIES.shippingInfo}
             </p>
             <p>
-              <strong>• GARANTÍA OFICIAL:</strong> {CATALOG_POLICIES.sizeGuarantee}
+              <strong>• EXCLUSIONES Y GARANTÍA:</strong> {CATALOG_POLICIES.volumeExclusions} {CATALOG_POLICIES.sizeGuarantee}
+            </p>
+          </div>
+        </div>
+
+        {/* PRECIOS REFERENCIALES AL DETAL + TABLA DE TALLAS EN CM */}
+        <div className="grid gap-6 lg:grid-cols-2">
+          {/* PRECIOS DE REFERENCIA AL DETAL */}
+          <div className="bg-white border-3 border-black p-5 sm:p-6 shadow-[6px_6px_0px_#0A0A0A] space-y-4">
+            <div className="flex items-center justify-between gap-2 border-b-2 border-black pb-2">
+              <div className="flex items-center gap-2">
+                <Tag className="h-5 w-5 text-[#F43F5E]" />
+                <h3 className="font-oswald text-xl font-black uppercase text-black">
+                  Precios Referenciales al Detal
+                </h3>
+              </div>
+              <span className="bg-black text-[#FACC15] font-mono text-[10px] font-bold px-2 py-0.5 uppercase">
+                Desde 1 unidad
+              </span>
+            </div>
+
+            <div className="space-y-2.5">
+              {RETAIL_REFERENCE_PRICES.map((item) => (
+                <div
+                  key={item.label}
+                  className="flex items-center justify-between gap-3 bg-[#F8F5EE] border-2 border-black px-3.5 py-2.5"
+                >
+                  <div>
+                    <p className="font-oswald text-sm font-black uppercase text-black">
+                      {item.label}
+                    </p>
+                    <p className="font-mono text-[10px] text-slate-600">
+                      {item.note}
+                    </p>
+                  </div>
+                  <span className="shrink-0 bg-[#FACC15] border-2 border-black px-2.5 py-1 font-oswald text-base font-black text-black shadow-[2px_2px_0px_#0A0A0A]">
+                    {item.priceText}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <p className="font-mono text-[11px] text-slate-600 leading-relaxed">
+              * Montos referenciales sujetos a tipo de tela, técnica de estampado y cantidad de diseños. Configura tu pedido sin compromiso y recibe tu cotización final en WhatsApp.
+            </p>
+          </div>
+
+          {/* TABLA DE TALLAS EN CENTÍMETROS */}
+          <div className="bg-white border-3 border-black p-5 sm:p-6 shadow-[6px_6px_0px_#06B6D4] space-y-4">
+            <div className="flex items-center justify-between gap-2 border-b-2 border-black pb-2">
+              <div className="flex items-center gap-2">
+                <Ruler className="h-5 w-5 text-[#0891B2]" />
+                <h3 className="font-oswald text-xl font-black uppercase text-black">
+                  Guía de Tallas (Centímetros)
+                </h3>
+              </div>
+              <span className="bg-[#06B6D4] text-black font-mono text-[10px] font-black px-2 py-0.5 border border-black uppercase">
+                Unisex Adulto
+              </span>
+            </div>
+
+            <div className="overflow-x-auto border-2 border-black">
+              <table className="w-full text-center font-mono text-xs border-collapse">
+                <thead>
+                  <tr className="bg-black text-[#FACC15] uppercase text-[11px]">
+                    <th className="p-2.5 border-r border-white/20">Talla</th>
+                    <th className="p-2.5 border-r border-white/20">Ancho (cm)</th>
+                    <th className="p-2.5">Largo (cm)</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-black/15">
+                  {SHIRT_SIZE_CHART.map((row) => (
+                    <tr key={row.size} className="hover:bg-[#F8F5EE]">
+                      <td className="p-2.5 font-oswald text-sm font-black text-black border-r border-black/15">
+                        {row.size}
+                      </td>
+                      <td className="p-2.5 font-bold text-slate-800 border-r border-black/15">
+                        {row.widthCm} cm
+                      </td>
+                      <td className="p-2.5 font-bold text-slate-800">
+                        {row.lengthCm} cm
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <p className="font-mono text-[11px] text-slate-700 bg-[#F8F5EE] border-l-4 border-[#0891B2] p-2.5 leading-relaxed">
+              <strong>Cómo medir tu franela:</strong> Extiende una franela propia sobre una mesa; mide el <strong>Ancho</strong> de axila a axila y el <strong>Largo</strong> desde el hombro hasta el ruedo inferior (tolerancia ±1-2 cm).
             </p>
           </div>
         </div>

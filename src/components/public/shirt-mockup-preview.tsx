@@ -521,6 +521,10 @@ export function ShirtMockupPreview({
           </span>
         )}
       </div>
+
+      <p className="text-[10px] text-slate-600 text-center leading-snug">
+        * Vista previa aproximada: los tonos y proporciones pueden variar ligeramente según pantalla, tela y técnica de estampado.
+      </p>
     </div>
   );
 }

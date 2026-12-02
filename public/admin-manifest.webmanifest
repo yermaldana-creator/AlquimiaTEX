@@ -1,0 +1,25 @@
+{
+  "name": "AlquimiaTex Admin",
+  "short_name": "AlquimiaAdmin",
+  "description": "Panel interno de pedidos, inventario, costos y caja diaria de AlquimiaTex.",
+  "start_url": "/admin",
+  "scope": "/admin",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0F0F0F",
+  "theme_color": "#FACC15",
+  "icons": [
+    {
+      "src": "/admin/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/admin/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

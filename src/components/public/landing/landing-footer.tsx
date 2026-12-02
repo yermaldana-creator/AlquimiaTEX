@@ -31,8 +31,8 @@ export function LandingFooter() {
 
             <p className="font-mono text-xs text-slate-700 max-w-sm leading-relaxed">
               Taller artesanal de sublimación y confección textil en Caracas, Venezuela.
-              Especialistas en franelas microdurazno, tazas mágicas termosensibles, mugs corporativos,
-              puzzles y mousepads de alta densidad y cero desprendimiento.
+              Especialistas en franelas, tazas mágicas termosensibles, mugs corporativos,
+              puzzles y mousepads con acabado de alta durabilidad siguiendo los cuidados de lavado recomendados.
             </p>
 
             <div className="inline-flex items-center gap-2 bg-[#FACC15] text-black px-2.5 py-1 text-xs font-mono font-bold border border-black shadow-[2px_2px_0px_#0A0A0A]">

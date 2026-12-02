@@ -670,8 +670,8 @@ export default function Mug3DPreview({
 
       <p className="text-[10px] text-slate-600 text-center leading-snug">
         {isStackable
-          ? "* Simulación 3D de Taza Apilable (el estampado cubre solo el cuerpo superior liso; la base acanalada queda blanca)."
-          : "* Simulación 3D interactiva. Tu imagen original plana se envía intacta al taller para sublimación."}
+          ? "* Vista previa aproximada de Taza Apilable (el estampado cubre solo el cuerpo superior liso). Puede variar ligeramente según pantalla y técnica."
+          : "* Vista previa aproximada. Tu imagen original se envía intacta al taller; los tonos pueden variar ligeramente según pantalla y técnica."}
       </p>
     </div>
   );

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Oswald, Space_Mono, Syne } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
@@ -64,7 +65,10 @@ export default function RootLayout({
         syne.variable
       )}
     >
-      <body className="antialiased bg-[#F3EFE6] text-[#0A0A0A]">{children}</body>
+      <body className="antialiased bg-[#F3EFE6] text-[#0A0A0A]">
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }

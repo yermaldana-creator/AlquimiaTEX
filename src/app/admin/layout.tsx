@@ -7,6 +7,19 @@ import { AdminThemeProvider, ADMIN_THEME_STORAGE_KEY } from "@/components/admin/
 export const metadata: Metadata = {
   title: "Panel de Socios | AlquimiaTex",
   description: "Panel de administración y control del taller AlquimiaTex.",
+  manifest: "/admin-manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    title: "AlquimiaTex Admin",
+    statusBarStyle: "black-translucent",
+  },
+  icons: {
+    icon: [
+      { url: "/admin/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/admin/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: "/admin/icon-192.png",
+  },
 };
 
 export default async function AdminLayout({

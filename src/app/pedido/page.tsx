@@ -14,6 +14,7 @@ import type { SubmitOrderResponse } from "@/actions/orders.actions";
 const STEP_STORAGE_KEY = "alquimiatex_current_step";
 const CART_STORAGE_KEY = "alquimiatex_cart_items";
 const AI_ATTEMPTS_STORAGE_KEY = "alquimiatex_ai_attempts";
+const STEP3_DRAFT_STORAGE_KEY = "alquimiatex_step3_contact";
 
 export default function PedidoPage() {
   const [currentStep, setCurrentStep] = React.useState<number>(1);
@@ -85,6 +86,7 @@ export default function PedidoPage() {
       localStorage.removeItem(CART_STORAGE_KEY);
       localStorage.removeItem(STEP_STORAGE_KEY);
       localStorage.removeItem(AI_ATTEMPTS_STORAGE_KEY);
+      localStorage.removeItem(STEP3_DRAFT_STORAGE_KEY);
     } catch {}
   };
 
@@ -98,6 +100,7 @@ export default function PedidoPage() {
       localStorage.removeItem(CART_STORAGE_KEY);
       localStorage.removeItem(STEP_STORAGE_KEY);
       localStorage.removeItem(AI_ATTEMPTS_STORAGE_KEY);
+      localStorage.removeItem(STEP3_DRAFT_STORAGE_KEY);
     } catch {}
   };
 

@@ -27,7 +27,7 @@ export const LANDING_HERO = {
   badge: "Sublimación & Confección Artesanal • Petare, Caracas",
   slogan: "La alquimia perfecta entre calidad textil y estampado digital",
   tagline:
-    "En AlquimiaTex fusionamos confección de alto nivel, tecnología de sublimación indeleble de máxima viveza. Creamos franelas, tazas mágicas y accesorios únicos para marcas, empresas y personas.",
+    "Personaliza tu franela o taza y previsualiza tu idea antes de pedir. Elige tu producto, sube tu diseño y coordina con nuestro taller en Caracas.",
   // FOTOS DEL HERO: Reemplaza estas URLs con las fotos reales de tus productos cuando las tengas
   photos: {
     // Foto principal: Camiseta con diseño gráfico / custom printed graphic tee
@@ -54,7 +54,8 @@ export const SOCIAL_INFO = {
   whatsappFormatted: getFormattedWhatsAppNumber(),
   workshopLocation: "Taller La Dolorita, Petare, Caracas, Venezuela",
   businessHours: "Lunes a Viernes 8:00 AM – 5:00 PM",
-  googleMapsNote: "Entregas en taller previa cita y envíos a toda Caracas",
+  googleMapsNote:
+    "Retiro en taller La Dolorita, Delivery en Caracas (costo adicional) y envíos nacionales cobro a destino",
 };
 
 export const GALLERY_CATEGORIES = [
@@ -72,7 +73,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     category: "franelas",
     categoryLabel: "Franelas & Textil",
     technique: "Sublimación HD",
-    description: "Tacto ultra suave con tintas de curado térmico de alta durabilidad.",
+    description:
+      "Tacto ultra suave con acabados de alta durabilidad siguiendo los cuidados de lavado recomendados.",
     imageUrl: "/images/galeria/franela-microdurazno.jpg",
     featured: true,
   },
@@ -101,11 +103,11 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: "g4",
-    title: "Franela Jersey Algodón",
+    title: "Franela 50% Algodón / 50% Poliéster",
     category: "franelas",
     categoryLabel: "Franelas & Textil",
     technique: "Estampado Delante y Detrás",
-    description: "Resistencia superior y frescura óptima para dotaciones corporativas y eventos.",
+    description: "Mezcla Jersey cómoda y resistente para uso diario, dotaciones corporativas y eventos.",
     imageUrl: "/images/galeria/franela-jersey.gif",
     videoUrl: "/images/galeria/franela-jersey.gif",
   },
@@ -133,8 +135,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Franela Oversize Negra",
     category: "franelas",
     categoryLabel: "Franelas & Textil",
-    technique: "Sublimación Especial",
-    description: "Corte estándar y entallado en tela negra suave de alta resistencia al uso intensivo.",
+    technique: "Sublimación / DTF Especial",
+    description: "Corte amplio y holgado en tela negra suave de alta resistencia al uso intensivo.",
     imageUrl: "/images/galeria/franela-oversize-negra.jpg",
   },
 ];
@@ -149,7 +151,7 @@ export const INSTAGRAM_POSTS: InstagramPost[] = [
   },
   {
     id: "p2",
-    caption: "¡Salida de producción! Franelas microdurazno con tacto suave y sublimación indeleble en Caracas. 🔥👕",
+    caption: "¡Salida de producción! Franelas microdurazno de tacto suave y alta durabilidad en Caracas. 🔥👕",
     imageUrl: "/images/galeria/franela-microdurazno.jpg",
     postUrl: "https://instagram.com/alquimia_tex",
     likes: 245,
@@ -170,7 +172,7 @@ export const INSTAGRAM_POSTS: InstagramPost[] = [
   },
   {
     id: "p5",
-    caption: "Franelas Jersey de algodón con confección reforzada y colores sólidos para tu marca o evento. 👕🧵",
+    caption: "Franelas 50% Algodón / 50% Poliéster con confección reforzada para tu marca o evento. 👕🧵",
     imageUrl: "/images/galeria/franela-jersey.gif",
     postUrl: "https://instagram.com/alquimia_tex",
     likes: 198,

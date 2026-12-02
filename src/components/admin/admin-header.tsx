@@ -12,11 +12,17 @@ import {
   HelpCircle,
   ChevronDown,
   Shield,
+  Download,
 } from "lucide-react";
 import { logoutAction } from "@/actions/auth.actions";
 import { AdminHelpModal } from "./admin-help-modal";
 import { OnboardingModal } from "./onboarding-modal";
 import { ThemeSwitcher } from "./theme-switcher";
+
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: "accepted" | "dismissed"; platform: string }>;
+}
 
 interface AdminHeaderProps {
   userEmail: string;
@@ -27,9 +33,58 @@ export function AdminHeader({ userEmail }: AdminHeaderProps) {
   const [showHelpModal, setShowHelpModal] = useState(false);
   const [forceOnboarding, setForceOnboarding] = useState(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
+  const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
+  const [isStandalone, setIsStandalone] = useState(false);
+  const [showIosInstallTip, setShowIosInstallTip] = useState(false);
   const [isPending, startTransition] = useTransition();
 
   const userMenuRef = useRef<HTMLDivElement>(null);
+
+  // Registrar Service Worker exclusivo de /admin y capturar evento beforeinstallprompt
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const standalone =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      (window.navigator as unknown as { standalone?: boolean }).standalone === true;
+    setIsStandalone(standalone);
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker
+        .register("/admin/sw.js", { scope: "/admin" })
+        .catch((err) => console.warn("SW /admin no registrado:", err));
+    }
+
+    const handleBeforeInstallPrompt = (e: Event) => {
+      e.preventDefault();
+      setInstallPrompt(e as BeforeInstallPromptEvent);
+    };
+
+    const handleAppInstalled = () => {
+      setInstallPrompt(null);
+      setIsStandalone(true);
+    };
+
+    window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
+    window.addEventListener("appinstalled", handleAppInstalled);
+
+    return () => {
+      window.removeEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
+      window.removeEventListener("appinstalled", handleAppInstalled);
+    };
+  }, []);
+
+  const handleInstallPwa = async () => {
+    if (installPrompt) {
+      await installPrompt.prompt();
+      const choice = await installPrompt.userChoice;
+      if (choice.outcome === "accepted") {
+        setInstallPrompt(null);
+      }
+      return;
+    }
+    setShowIosInstallTip((prev) => !prev);
+  };
 
   // Cerrar menú al hacer clic afuera
   useEffect(() => {
@@ -73,8 +128,31 @@ export function AdminHeader({ userEmail }: AdminHeaderProps) {
             </Link>
           </div>
 
-          {/* ACCIONES DEL HEADER: TEMA, MENÚ DE USUARIO Y SALIR */}
+          {/* ACCIONES DEL HEADER: INSTALAR APP, TEMA, MENÚ DE USUARIO Y SALIR */}
           <div className="flex items-center gap-2 sm:gap-3">
+            {/* BOTÓN DISCRETO INSTALAR APP PWA (SOLO /admin) */}
+            {!isStandalone && (
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => void handleInstallPwa()}
+                  className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase bg-[#FACC15] hover:bg-[#EAB308] text-black px-2.5 py-1.5 border-2 border-black shadow-[1.5px_1.5px_0px_#0A0A0A] transition-all hover:translate-x-0.5 hover:translate-y-0.5 shrink-0"
+                  title="Instalar AlquimiaTex Admin como aplicación"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Instalar App</span>
+                </button>
+                {showIosInstallTip && !installPrompt && (
+                  <div className="absolute right-0 mt-2 w-60 bg-white dark:bg-[#1E1E1E] border-2 border-black dark:border-zinc-700 p-3 shadow-[4px_4px_0px_#0A0A0A] font-mono text-[11px] text-black dark:text-zinc-200 z-50">
+                    <p className="font-bold mb-1">Instalar en tu dispositivo:</p>
+                    <p className="text-slate-600 dark:text-zinc-400 leading-snug">
+                      En Chrome/Android usa el menú <strong>⋮ → Instalar aplicación</strong>. En iPhone/Safari toca <strong>Compartir → Añadir a pantalla de inicio</strong>.
+                    </p>
+                  </div>
+                )}
+              </div>
+            )}
+
             {/* SWITCHER DE TEMA (CLARO / OSCURO / AUTO) */}
             <ThemeSwitcher />
 

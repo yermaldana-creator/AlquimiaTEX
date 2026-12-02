@@ -1,3 +1,5 @@
+import fs from "fs";
+import path from "path";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { LandingHeader } from "@/components/public/landing/landing-header";
@@ -5,6 +7,7 @@ import { LandingHero } from "@/components/public/landing/landing-hero";
 import { LandingWorkGallery } from "@/components/public/landing/landing-work-gallery";
 import { LandingWholesaleOffers } from "@/components/public/landing/landing-wholesale-offers";
 import { LandingInstagramSection } from "@/components/public/landing/landing-instagram-section";
+import { LandingTestimonials } from "@/components/public/landing/landing-testimonials";
 import { LandingOrderCta } from "@/components/public/landing/landing-order-cta";
 import { LandingFooter } from "@/components/public/landing/landing-footer";
 import {
@@ -13,7 +16,23 @@ import {
 } from "@/components/public/landing/christmas-decor";
 import { IS_CHRISTMAS_SEASON } from "@/lib/constants";
 
+function getTestimonialImages(): string[] {
+  try {
+    const dir = path.join(process.cwd(), "public", "images", "testimonios");
+    if (!fs.existsSync(dir)) return [];
+    const allowedExt = new Set([".webp", ".png", ".jpg", ".jpeg"]);
+    return fs
+      .readdirSync(dir)
+      .filter((file) => allowedExt.has(path.extname(file).toLowerCase()))
+      .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+      .map((file) => `/images/testimonios/${file}`);
+  } catch {
+    return [];
+  }
+}
+
 export default function HomePage() {
+  const testimonialImages = getTestimonialImages();
   return (
     <div className="min-h-screen bg-[#F3EFE6] text-[#0A0A0A] flex flex-col selection:bg-[#F43F5E] selection:text-white">
       {/* CAPA LIGERA DE NIEVE SUTIL GLOBAL SOLO EN PORTADA (/) */}
@@ -115,7 +134,10 @@ export default function HomePage() {
         <ChristmasSectionDivider bgClass="bg-[#ECE7DC]" />
         <LandingInstagramSection />
 
-        {/* 7. GRAN LLAMADO A LA ACCIÓN (CTA HACIA /PEDIDO Y WHATSAPP) */}
+        {/* 7. TESTIMONIOS REALES DE WHATSAPP */}
+        <LandingTestimonials images={testimonialImages} />
+
+        {/* 8. GRAN LLAMADO A LA ACCIÓN (CTA HACIA /PEDIDO Y WHATSAPP) */}
         <ChristmasSectionDivider bgClass="bg-[#F3EFE6]" />
         <LandingOrderCta />
       </main>

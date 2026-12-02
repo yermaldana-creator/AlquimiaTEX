@@ -321,8 +321,8 @@ export const SHIRT_FABRICS = [
   },
   {
     value: "jersey_algodon_50",
-    label: "50% Jersey / Algodón",
-    description: "Equilibrio ideal entre frescura, caída y resistencia diaria.",
+    label: "50% Algodón / 50% Poliéster",
+    description: "Mezcla Jersey fresca, resistente y cómoda para uso diario o dotaciones.",
   },
   {
     value: "algodon_100_peinado",
@@ -448,13 +448,13 @@ export const WHOLESALE_CATALOG_OFFERS = [
   },
   {
     id: "jersey_poliester",
-    name: "50% Jersey / 50% Poliéster",
+    name: "50% Algodón / 50% Poliéster",
     unitPrice: 10,
     dozenPrice: 120,
     tag: "Cualquier color",
-    description: "Mezcla resistente y fresca, ideal para uniformes de empresas, eventos y dotaciones.",
+    description: "Mezcla Jersey resistente y fresca, ideal para uniformes de empresas, eventos y dotaciones.",
     features: [
-      "Hasta 2 estampados por pieza (delante y detrás)",
+      "Hasta 2 estampados por pieza (frente y espalda) en franelas",
       "Disponible en cualquier color",
       "Alta durabilidad y confort térmico",
     ],
@@ -463,12 +463,43 @@ export const WHOLESALE_CATALOG_OFFERS = [
 
 // Políticas Oficiales del Taller
 export const CATALOG_POLICIES = {
-  deliveryTime: "⏳ Tiempo estimado: 4 a 7 días hábiles desde la confirmación del abono.",
-  printsIncluded: "Incluye hasta 2 estampados por pieza (delante y detrás).",
-  volumeExclusions: "Oversize y 100% Algodón Peinado no aplican para descuentos por volumen.",
-  digitalMockup: "El diseño digital (mockup) es gratuito y se presenta antes de estampar.",
+  deliveryTime:
+    "⏳ Tiempo estimado: 4 a 7 días hábiles a partir de la confirmación del anticipo (50% detal / 30% mayor) y aprobación final del diseño.",
+  shippingInfo:
+    "Retiro gratis en nuestro taller de La Dolorita, Delivery en Caracas (costo adicional según zona) y envíos nacionales cobro a destino.",
+  printsIncluded:
+    "Incluye hasta 2 estampados por pieza (frente y espalda) en franelas sublimadas / DTF. Tazas y artículos promocionales incluyen estampado según su formato.",
+  volumeExclusions: "Oversize y Algodón Peinado no aplican para descuentos por volumen.",
+  digitalMockup: "La previsualización digital previa es gratuita y se confirma antes de estampar.",
   sizeGuarantee: "No se realizan cambios por errores en la elección de tallas.",
 };
+
+// Precios referenciales al detal (1 unidad)
+export const RETAIL_REFERENCE_PRICES = [
+  {
+    label: "Franelas personalizadas",
+    priceText: "Desde $7",
+    note: "Según tela, talla y técnica (sublimación / DTF)",
+  },
+  {
+    label: "Tazas Normal (11 oz)",
+    priceText: "Desde $5",
+    note: "Taza Mágica desde $8 • Apilable desde $6",
+  },
+  {
+    label: "Mousepads / Puzzles",
+    priceText: "Desde $6",
+    note: "Cotización exacta al instante por WhatsApp",
+  },
+] as const;
+
+// Tabla oficial de tallas referenciales en centímetros (Unisex adulto)
+export const SHIRT_SIZE_CHART = [
+  { size: "S", widthCm: 48, lengthCm: 68 },
+  { size: "M", widthCm: 51, lengthCm: 71 },
+  { size: "L", widthCm: 54, lengthCm: 74 },
+  { size: "XL", widthCm: 57, lengthCm: 77 },
+] as const;
 
 // Instrucciones de pago manuales
 export const PAYMENT_INFO = {

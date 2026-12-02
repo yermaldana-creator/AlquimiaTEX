@@ -27,12 +27,12 @@ export function OrderSuccessDialog({
 }: OrderSuccessDialogProps) {
   const [copied, setCopied] = React.useState(false);
 
-  // Redirigir a WhatsApp de forma directa (evita que el navegador lo bloquee como pop-up)
+  // Redirigir a WhatsApp tras un respiro breve para que el cliente alcance a ver su código y el aviso obligatorio
   React.useEffect(() => {
     if (whatsappUrl) {
       const timer = setTimeout(() => {
         window.location.href = whatsappUrl;
-      }, 600);
+      }, 1800);
       return () => clearTimeout(timer);
     }
   }, [whatsappUrl]);
@@ -86,8 +86,17 @@ export function OrderSuccessDialog({
           </div>
         </div>
 
-        {/* Botón principal de WhatsApp */}
-        <div className="space-y-3 pt-2">
+        {/* Aviso obligatorio WhatsApp + Botón principal */}
+        <div className="space-y-3 pt-1">
+          <div className="rounded-xl border-2 border-black bg-[#FACC15] px-3.5 py-2.5 text-left text-xs text-black shadow-[2px_2px_0px_#0A0A0A]">
+            <p className="font-oswald font-black uppercase text-sm">
+              ⚠️ Último paso obligatorio
+            </p>
+            <p className="text-[11px] font-semibold leading-snug mt-0.5">
+              Envía este mensaje por WhatsApp para que nuestro taller confirme tu cotización final y coordine el anticipo (sin este envío tu orden no pasa a producción).
+            </p>
+          </div>
+
           <Button
             type="button"
             size="lg"
@@ -95,12 +104,12 @@ export function OrderSuccessDialog({
             className="w-full h-auto min-h-12 bg-[#25D366] hover:bg-[#20ba59] text-white font-black text-sm sm:text-base border-2 border-black shadow-[4px_4px_0px_#0A0A0A] py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 whitespace-normal leading-snug text-center"
           >
             <MessageCircle className="h-5 w-5 fill-current shrink-0" />
-            <span>Enviar Comprobante por WhatsApp</span>
+            <span>Enviar Mensaje Obligatorio por WhatsApp</span>
             <ExternalLink className="h-4 w-4 opacity-90 shrink-0" />
           </Button>
 
           <p className="text-[11px] text-slate-600">
-            Si no se abrió automáticamente el chat, pulsa el botón verde para continuar.
+            Si no se abrió automáticamente en 2 segundos, pulsa el botón verde para continuar.
           </p>
         </div>
 

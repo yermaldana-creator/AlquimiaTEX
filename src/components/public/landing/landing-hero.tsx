@@ -25,8 +25,8 @@ export function LandingHero() {
       {/* 2. SELLO DE CAUCHO ROTADO */}
       <div className="absolute top-4 right-4 sm:top-8 sm:right-10 z-20 pointer-events-none hidden sm:block">
         <StampSeal
-          text="100% INDELEBLE"
-          subtext="PRENSA 180°C"
+          text="ALTA DURABILIDAD"
+          subtext="CUIDADO EN LAVADO"
           city="★ CARACAS ★"
         />
       </div>

@@ -244,17 +244,19 @@ export function OrderStep2({
         }),
       });
 
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (res.status === 429) {
         const msg =
           data.error ||
-          "Has alcanzado el límite de 3 diseños con IA por hoy. Puedes subir tu propia foto o describir tu idea.";
+          "Generador IA temporalmente no disponible; puedes subir tu propia imagen o describir tu idea para cotizar.";
         setServerLimitMessage(msg);
         setBackAiErrors((prev) => ({ ...prev, [item.id]: msg }));
         return;
       }
       if (!res.ok) {
-        throw new Error(data.error || "No se pudo generar el arte de espalda con IA.");
+        throw new Error(
+          "Generador IA temporalmente no disponible; puedes subir tu propia imagen o describir tu idea para cotizar."
+        );
       }
 
       if (data.imageUrl) {
@@ -265,8 +267,9 @@ export function OrderStep2({
         });
         onUseAiAttempt();
       }
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "Error al conectar con el motor de IA.";
+    } catch {
+      const msg =
+        "Generador IA temporalmente no disponible; puedes subir tu propia imagen o describir tu idea para cotizar.";
       setBackAiErrors((prev) => ({ ...prev, [item.id]: msg }));
     } finally {
       setGeneratingBackItemId(null);
@@ -309,17 +312,19 @@ export function OrderStep2({
         }),
       });
 
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (res.status === 429) {
         const msg =
           data.error ||
-          "Has alcanzado el límite de 3 diseños con IA por hoy. Puedes subir tu propia foto o describir tu idea.";
+          "Generador IA temporalmente no disponible; puedes subir tu propia imagen o describir tu idea para cotizar.";
         setServerLimitMessage(msg);
         setAiErrors((prev) => ({ ...prev, [item.id]: msg }));
         return;
       }
       if (!res.ok) {
-        throw new Error(data.error || "No se pudo generar la imagen con Abacus.AI.");
+        throw new Error(
+          "Generador IA temporalmente no disponible; puedes subir tu propia imagen o describir tu idea para cotizar."
+        );
       }
 
       if (data.imageUrl) {
@@ -335,8 +340,9 @@ export function OrderStep2({
           return copy;
         });
       }
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "Error al conectar con el motor de IA.";
+    } catch {
+      const msg =
+        "Generador IA temporalmente no disponible; puedes subir tu propia imagen o describir tu idea para cotizar.";
       setAiErrors((prev) => ({ ...prev, [item.id]: msg }));
     } finally {
       setGeneratingItemId(null);
@@ -633,10 +639,21 @@ export function OrderStep2({
                                 )}
                               </Button>
                               {backAiErrors[item.id] && (
-                                <p className="text-[11px] text-rose-600 font-semibold flex items-center gap-1">
-                                  <AlertCircle className="h-3.5 w-3.5 shrink-0" />
-                                  {backAiErrors[item.id]}
-                                </p>
+                                <div className="rounded-lg border border-black bg-[#CFFAFE] p-2 text-[11px] text-[#0A0A0A] space-y-1">
+                                  <p className="font-semibold flex items-center gap-1">
+                                    <AlertCircle className="h-3.5 w-3.5 shrink-0 text-[#0891B2]" />
+                                    <span>{backAiErrors[item.id]}</span>
+                                  </p>
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      setBackArtModes((prev) => ({ ...prev, [item.id]: "upload" }))
+                                    }
+                                    className="font-bold underline hover:text-black"
+                                  >
+                                    Subir imagen para espalda
+                                  </button>
+                                </div>
                               )}
                             </div>
                           )}
@@ -883,9 +900,11 @@ export function OrderStep2({
                           </p>
                         )}
 
-                        {serverLimitMessage ? (
+                        {serverLimitMessage || aiErrors[item.id] ? (
                           <div className="rounded-lg border-2 border-black bg-[#CFFAFE] p-3 space-y-2 text-xs text-[#0A0A0A]">
-                            <p className="font-semibold leading-relaxed">{serverLimitMessage}</p>
+                            <p className="font-semibold leading-relaxed">
+                              {serverLimitMessage || aiErrors[item.id]}
+                            </p>
                             <Button
                               type="button"
                               size="sm"
@@ -893,17 +912,10 @@ export function OrderStep2({
                               className="h-8 rounded-lg border-2 border-black bg-white text-[#0A0A0A] hover:bg-[#FACC15] text-[11px] font-bold gap-1.5 shadow-[2px_2px_0px_#0A0A0A]"
                             >
                               <UploadCloud className="h-3.5 w-3.5 text-[#0891B2]" />
-                              <span>Subir foto de referencia</span>
+                              <span>Subir mi propia imagen</span>
                             </Button>
                           </div>
-                        ) : (
-                          aiErrors[item.id] && (
-                            <p className="text-xs text-rose-600 flex items-center gap-1 font-semibold">
-                              <AlertCircle className="h-3.5 w-3.5 shrink-0" />
-                              {aiErrors[item.id]}
-                            </p>
-                          )
-                        )}
+                        ) : null}
                       </div>
                     ) : (
                       <div className="space-y-2.5 rounded-xl border-2 border-black bg-white p-3">

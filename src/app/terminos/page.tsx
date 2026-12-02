@@ -84,7 +84,7 @@ export default function TerminosPage() {
               confección textil, con centro de operaciones en La Dolorita, Petare, Municipio Sucre, Caracas, República Bolivariana de Venezuela.
             </p>
             <p className="text-sm text-slate-700">
-              Nuestro servicio comprende la personalización de franelas (en telas Microdurazno, Jersey/Algodón, Algodón Peinado y Oversize), tazas, suéteres,
+              Nuestro servicio comprende la personalización de franelas (en telas Microdurazno, 50% Algodón / 50% Poliéster, Algodón Peinado y Oversize), tazas, suéteres,
               mousepads de alta densidad antideslizantes, rompecabezas sublimados y artículos promocionales corporativos o personales.
             </p>
           </section>
@@ -154,7 +154,10 @@ export default function TerminosPage() {
               </h2>
             </div>
             <p>
-              El tiempo estándar de producción es de <strong>4 a 7 días hábiles</strong>, contados a partir del siguiente día hábil en que se confirme de forma efectiva el pago o abono y se apruebe el mockup final.
+              El tiempo estándar de producción es de <strong>4 a 7 días hábiles</strong>, contados a partir de la confirmación del anticipo (<strong>50% al detal / 30% al mayor</strong>) y la aprobación final del diseño.
+            </p>
+            <p className="text-xs font-mono text-slate-700 bg-[#F8F5EE] p-3 border-l-4 border-[#06B6D4]">
+              <strong>Modalidades de entrega y envíos:</strong> Retiro gratuito en nuestro taller de La Dolorita, Delivery en Caracas (con costo adicional según zona) y envíos nacionales cobro a destino por la encomienda de tu preferencia.
             </p>
             <p className="text-xs font-mono text-slate-600">
               * Los días hábiles comprenden de lunes a viernes, exceptuando feriados bancarios o nacionales. En pedidos de alto volumen (más de 100 unidades), el cronograma de entregas parciales o totales se acuerda por escrito en WhatsApp.
@@ -195,7 +198,7 @@ export default function TerminosPage() {
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
                 <span>
-                  <strong>Hasta 2 estampados por pieza:</strong> El costo base por prenda incluye hasta dos zonas sublimadas (por ejemplo: pecho + espalda, o delantero + manga).
+                  <strong>Hasta 2 estampados por pieza en franelas:</strong> El costo base en franelas sublimadas / DTF incluye hasta dos zonas estampadas (por ejemplo: frente y espalda). En tazas y artículos promocionales aplica según el área estándar de cada producto.
                 </span>
               </li>
               <li className="flex items-start gap-2">

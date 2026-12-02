@@ -22,6 +22,7 @@ import {
   ChevronDown,
   Search,
   X,
+  Ruler,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
@@ -40,6 +41,7 @@ import {
   PUZZLE_FORMATS,
   MUG_TYPES,
   OTHER_PRODUCT_QUICK_OPTIONS,
+  SHIRT_SIZE_CHART,
   MAX_ORDER_ITEMS,
 } from "@/lib/constants";
 import { orderItemSchema, type OrderItem } from "@/lib/schemas";
@@ -111,6 +113,7 @@ export function OrderStep1({ items, onItemsChange, onNext }: OrderStep1Props) {
   const [mounted, setMounted] = React.useState(false);
   const [isColorPaletteOpen, setIsColorPaletteOpen] = React.useState(false);
   const [isBackupColorsOpen, setIsBackupColorsOpen] = React.useState(false);
+  const [isSizeGuideOpen, setIsSizeGuideOpen] = React.useState(false);
   const [colorSearch, setColorSearch] = React.useState("");
   const formRef = React.useRef<HTMLDivElement>(null);
 
@@ -343,7 +346,7 @@ export function OrderStep1({ items, onItemsChange, onNext }: OrderStep1Props) {
     })();
   };
 
-  // Iniciar edición de un producto
+  // Iniciar edición de un producto (conservando intactos todos los diseños y configuraciones del Paso 2)
   const handleEditItem = (item: OrderItem) => {
     setEditingItemId(item.id);
     reset({
@@ -353,15 +356,28 @@ export function OrderStep1({ items, onItemsChange, onNext }: OrderStep1Props) {
       shirtSize: item.shirtSize || "",
       shirtCut: item.shirtCut || "unisex",
       shirtColor: item.shirtColor || "blanco",
+      backupColors: item.backupColors || [],
       shirtFabric: item.shirtFabric || "microdurazno",
+      printPlacement: item.printPlacement || "",
+      frontPlacement: item.frontPlacement || "",
+      backPlacement: item.backPlacement || "",
       mousepadSize: item.mousepadSize || "",
       puzzlePieces: item.puzzlePieces || "",
       mugType: item.mugType || "",
       customProductDetails: item.customProductDetails || "",
       description: item.description || "",
+      notes: item.notes || "",
       referenceImage: item.referenceImage || "",
       referenceImageName: item.referenceImageName || "",
+      referenceImageUrl: item.referenceImageUrl || "",
+      backReferenceImage: item.backReferenceImage || "",
+      backReferenceImageName: item.backReferenceImageName || "",
+      backReferenceImageUrl: item.backReferenceImageUrl || "",
+      backDescription: item.backDescription || "",
+      backAiPrompt: item.backAiPrompt || "",
       aiGeneratedImage: item.aiGeneratedImage || "",
+      aiMockupImage: item.aiMockupImage || "",
+      aiPrompt: item.aiPrompt || "",
     });
 
     if (formRef.current) {
@@ -481,9 +497,35 @@ export function OrderStep1({ items, onItemsChange, onNext }: OrderStep1Props) {
             <div className="space-y-5 animate-in fade-in-50 duration-200">
               {/* Talla */}
               <div className="space-y-2">
-                <Label className="text-xs font-bold text-[#0A0A0A]">
-                  Talla <span className="text-rose-600">*</span>
-                </Label>
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <Label className="text-xs font-bold text-[#0A0A0A]">
+                    Talla <span className="text-rose-600">*</span>
+                  </Label>
+                  <button
+                    type="button"
+                    onClick={() => setIsSizeGuideOpen((prev) => !prev)}
+                    className="inline-flex items-center gap-1 rounded border border-black bg-[#FAF7F0] hover:bg-[#FACC15] px-2 py-0.5 font-mono text-[10px] font-bold text-[#0A0A0A] transition-colors"
+                  >
+                    <Ruler className="h-3 w-3 text-[#0891B2]" />
+                    <span>{isSizeGuideOpen ? "Ocultar medidas (cm)" : "Ver guía de tallas (cm)"}</span>
+                  </button>
+                </div>
+
+                {isSizeGuideOpen && (
+                  <div className="rounded-lg border-2 border-black bg-[#FAF7F0] p-2.5 space-y-2 text-[11px] font-mono animate-in fade-in-50 duration-150">
+                    <div className="grid grid-cols-4 gap-1.5 text-center">
+                      {SHIRT_SIZE_CHART.map((row) => (
+                        <div key={row.size} className="bg-white border border-black/30 p-1.5 rounded">
+                          <span className="font-oswald font-black text-xs text-black block">{row.size}</span>
+                          <span className="text-[10px] text-slate-700">{row.widthCm}×{row.lengthCm} cm</span>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="text-[10px] text-slate-600 leading-snug">
+                      Medidas aproximadas (Ancho axila-axila × Largo hombro-ruedo, ±1-2 cm).
+                    </p>
+                  </div>
+                )}
                 <div>
                   <p className="font-mono text-[11px] font-semibold text-slate-600 mb-1.5">Adultos:</p>
                   <div className="flex flex-wrap gap-1.5">

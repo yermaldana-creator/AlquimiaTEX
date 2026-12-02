@@ -76,6 +76,8 @@ export function OrderStep3({
   const minDeliveryDate = React.useMemo(() => getBusinessDate(4), []);
   const maxDeliveryDate = React.useMemo(() => getBusinessDate(7), []);
 
+  const STEP3_DRAFT_STORAGE_KEY = "alquimiatex_step3_contact";
+
   const form = useForm<Step3ContactFormData>({
     resolver: zodResolver(step3ContactSchema),
     defaultValues: {
@@ -87,6 +89,42 @@ export function OrderStep3({
       acceptTerms: false,
     },
   });
+
+  // Restaurar borrador del Paso 3 si el cliente vuelve al Paso 2 o 1 y regresa
+  React.useEffect(() => {
+    try {
+      const saved = localStorage.getItem(STEP3_DRAFT_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.customerName) form.setValue("customerName", parsed.customerName);
+        if (parsed.customerPhone) form.setValue("customerPhone", parsed.customerPhone);
+        if (parsed.deliveryDate) form.setValue("deliveryDate", parsed.deliveryDate);
+        if (parsed.paymentMethod) form.setValue("paymentMethod", parsed.paymentMethod);
+      }
+    } catch {}
+  }, [form]);
+
+  // Guardar borrador de contacto automáticamente al cambiar
+  const watchedValues = form.watch();
+  React.useEffect(() => {
+    try {
+      localStorage.setItem(
+        STEP3_DRAFT_STORAGE_KEY,
+        JSON.stringify({
+          customerName: watchedValues.customerName || "",
+          customerPhone: watchedValues.customerPhone || "",
+          deliveryDate: watchedValues.deliveryDate || minDeliveryDate,
+          paymentMethod: watchedValues.paymentMethod || "pago_movil",
+        })
+      );
+    } catch {}
+  }, [
+    watchedValues.customerName,
+    watchedValues.customerPhone,
+    watchedValues.deliveryDate,
+    watchedValues.paymentMethod,
+    minDeliveryDate,
+  ]);
 
   const selectedPaymentMethod = form.watch("paymentMethod");
   const selectedPricingType = form.watch("orderPricingType");

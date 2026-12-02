@@ -4,7 +4,7 @@ import { IS_CHRISTMAS_SEASON } from "@/lib/constants";
 
 export function StampSeal({
   className = "w-24 h-24 md:w-28 md:h-28",
-  text = "100% INDELEBLE",
+  text = "ALTA DURABILIDAD",
   subtext = "PRENSA 180°C",
   city = "★ CARACAS ★",
 }: {
@@ -134,14 +134,14 @@ export function IndustrialTapeBanner() {
         </span>
       ) : (
         <span className="hidden md:inline whitespace-nowrap text-white">
-          SUBLIMACIÓN INDELEBLE • TERMOFIJADO A 180°C
+          ALTA DURABILIDAD • CUIDADOS DE LAVADO
         </span>
       )}
       <span className="bg-[#FACC15] text-black px-2 py-0.5 font-oswald uppercase font-black text-xs border border-black shadow-[2px_2px_0px_#0A0A0A]">
         ★ MOCKUP DIGITAL GRATIS ★
       </span>
       <span className="text-[#06B6D4] whitespace-nowrap hidden sm:inline">
-        ENVÍOS A TODA CARACAS [→]
+        DELIVERY CARACAS &amp; ENVÍOS NACIONALES [→]
       </span>
     </div>
   );
